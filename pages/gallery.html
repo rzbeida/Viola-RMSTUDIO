@@ -45,85 +45,122 @@
     <section class="gallery-grid">
 
         <a href="../images/collections/portrait.jpg">
-            <img src="../images/collections/portrait.jpg"
-                 alt="Portrait">
+            <img src="../images/collections/portrait.jpg" alt="Portrait">
         </a>
 
         <a href="../images/collections/nature.jpg">
-            <img src="../images/collections/nature.jpg"
-                 alt="Nature">
+            <img src="../images/collections/nature.jpg" alt="Nature">
         </a>
 
         <a href="../images/collections/stilllife.jpg">
-            <img src="../images/collections/stilllife.jpg"
-                 alt="Still Life">
+            <img src="../images/collections/stilllife.jpg" alt="Still Life">
         </a>
 
         <a href="../images/collections/blackwhite.jpg">
-            <img src="../images/collections/blackwhite.jpg"
-                 alt="Black & White">
+            <img src="../images/collections/blackwhite.jpg" alt="Black & White">
         </a>
 
         <a href="../images/collections/commerciale.jpg">
-            <img src="../images/collections/commerciale.jpg"
-                 alt="Commercial">
+            <img src="../images/collections/commerciale.jpg" alt="Commercial">
         </a>
 
         <a href="../images/collections/concept.jpg">
-            <img src="../images/collections/concept.jpg"
-                 alt="Concept">
+            <img src="../images/collections/concept.jpg" alt="Concept">
         </a>
 
     </section>
+
     <div id="lightbox" class="lightbox">
 
-    <span class="close">&times;</span>
+        <span class="close">&times;</span>
 
-    <img id="lightbox-img" src="" alt="">
+        <span id="prev" class="nav-btn">&#10094;</span>
 
-</div>
+        <img id="lightbox-img" src="" alt="">
 
-<script>
+        <span id="next" class="nav-btn">&#10095;</span>
 
-const images =
-document.querySelectorAll('.gallery-grid img');
+    </div>
 
-const lightbox =
-document.getElementById('lightbox');
+    <script>
 
-const lightboxImg =
-document.getElementById('lightbox-img');
+        const images =
+        document.querySelectorAll('.gallery-grid img');
 
-images.forEach(img => {
+        let currentIndex = 0;
 
-    img.addEventListener('click', (e) => {
+        const lightbox =
+        document.getElementById('lightbox');
 
-        e.preventDefault();
+        const lightboxImg =
+        document.getElementById('lightbox-img');
 
-        lightbox.style.display = 'flex';
+        images.forEach((img,index) => {
 
-        lightboxImg.src = img.src;
+            img.addEventListener('click', (e) => {
 
-    });
+                e.preventDefault();
 
-});
+                currentIndex = index;
 
-document.querySelector('.close')
-.addEventListener('click', () => {
+                lightbox.style.display = 'flex';
 
-    lightbox.style.display = 'none';
+                lightboxImg.src = img.src;
 
-});
-lightbox.addEventListener('click', (e) => {
+            });
 
-    if(e.target === lightbox){
+        });
 
-        lightbox.style.display = 'none';
+        document.getElementById('next')
+        .addEventListener('click', () => {
 
-    }
+            currentIndex++;
 
-});
-</script>
+            if(currentIndex >= images.length){
+
+                currentIndex = 0;
+
+            }
+
+            lightboxImg.src =
+            images[currentIndex].src;
+
+        });
+
+        document.getElementById('prev')
+        .addEventListener('click', () => {
+
+            currentIndex--;
+
+            if(currentIndex < 0){
+
+                currentIndex = images.length - 1;
+
+            }
+
+            lightboxImg.src =
+            images[currentIndex].src;
+
+        });
+
+        document.querySelector('.close')
+        .addEventListener('click', () => {
+
+            lightbox.style.display = 'none';
+
+        });
+
+        lightbox.addEventListener('click', (e) => {
+
+            if(e.target === lightbox){
+
+                lightbox.style.display = 'none';
+
+            }
+
+        });
+
+    </script>
 
 </body>
 
