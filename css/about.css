@@ -1,0 +1,173 @@
+.about-hero{
+
+    padding-top:180px;
+
+    padding-bottom:100px;
+
+    text-align:center;
+
+}
+
+.about-hero h1{
+
+    color:#c8aa6e;
+
+    font-size:52px;
+
+    margin-bottom:20px;
+
+}
+
+.about-hero p{
+
+    color:#d0d0d0;
+
+    font-size:20px;
+
+}
+
+.about-content{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    padding:0 40px 80px;
+
+}
+
+.about-content h2{
+
+    color:#c8aa6e;
+
+    margin-bottom:25px;
+
+    text-align:center;
+
+}
+
+.about-content p{
+
+    line-height:1.8;
+
+    color:#f0f0f0;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+.services{
+
+    padding:80px 40px;
+
+    background:#111;
+
+}
+
+.services h2{
+
+    text-align:center;
+
+    color:#c8aa6e;
+
+    margin-bottom:50px;
+
+}
+
+.service-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+.service-card{
+
+    background:#1b1b1b;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+    border:1px solid transparent;
+
+}
+
+.service-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#c8aa6e;
+
+}
+
+.service-card h3{
+
+    color:#c8aa6e;
+
+    margin-bottom:15px;
+
+}
+
+.service-card p{
+
+    color:#d0d0d0;
+
+    line-height:1.6;
+
+}
+
+.vision{
+
+    text-align:center;
+
+    padding:100px 40px;
+
+}
+
+.vision h2{
+
+    color:#c8aa6e;
+
+    margin-bottom:25px;
+
+}
+
+.vision p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+    color:#e0e0e0;
+
+}
+
+@media(max-width:768px){
+
+    .about-hero h1{
+
+        font-size:38px;
+
+    }
+
+    .service-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
