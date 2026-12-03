@@ -108,9 +108,7 @@
         </div>
 
     </section>
-
-    <section class="contact-form-section">
-       <section class="contact-form-section">
+<section class="contact-form-section">
 
     <h2>Send Us A Message</h2>
 
@@ -118,25 +116,43 @@
         Have a project in mind? We'd love to hear from you.
     </p>
 
-    <form class="contact-form">
+    <form id="contact-form" class="contact-form">
 
-        ...
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your Name"
+            required>
 
-        <input type="text" placeholder="Your Name" required>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your Email"
+            required>
 
-        <input type="email" placeholder="Your Email" required>
+        <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Subject"
+            required>
 
-        <input type="text" placeholder="Subject">
-
-        <textarea rows="6"
-                  placeholder="Write your message here..."
-                  required></textarea>
+        <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Write your message here..."
+            required></textarea>
 
         <button type="submit">
             Send Message
         </button>
 
     </form>
+
+    <p id="status-message"></p>
 
 </section>
 
@@ -147,7 +163,48 @@
         </p>
 
     </footer>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
+<script>
+
+emailjs.init("_4OIbDwkfLrFCGG_n");
+
+document
+.getElementById("contact-form")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    emailjs.send(
+        "service_n1guk4c",
+        "template_dn3n62n",
+        {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            title: document.getElementById("title").value,
+            message: document.getElementById("message").value
+        }
+    )
+    .then(function(){
+
+        document.getElementById("status-message").innerHTML =
+        "✅ Message Sent Successfully";
+
+        document.getElementById("contact-form").reset();
+
+    })
+    .catch(function(error){
+
+        document.getElementById("status-message").innerHTML =
+        "❌ Failed to send message";
+
+        console.log(error);
+
+    });
+
+});
+
+</script>
 </body>
 
 </html>

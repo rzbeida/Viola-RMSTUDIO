@@ -93,15 +93,7 @@
 }
 
 .contact-form-section h2{
-.form-subtitle{
 
-    text-align:center;
-
-    color:#bdbdbd;
-
-    margin-bottom:35px;
-
-}
     text-align:center;
 
     color:#c8aa6e;
@@ -239,5 +231,15 @@ footer{
         padding:60px 20px;
 
     }
+#status-message{
 
+    text-align:center;
+
+    margin-top:20px;
+
+    color:#c8aa6e;
+
+    font-weight:bold;
+
+}
 }
