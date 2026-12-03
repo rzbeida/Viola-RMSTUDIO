@@ -195,12 +195,10 @@ document
     })
     .catch(function(error){
 
-        document.getElementById("status-message").innerHTML =
-        "❌ Failed to send message";
+    document.getElementById("status-message").innerHTML =
+    "❌ " + JSON.stringify(error);
 
-        console.log(error);
-
-    });
+});
 
 });
 
