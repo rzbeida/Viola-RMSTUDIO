@@ -254,6 +254,50 @@ html[dir="rtl"] nav ul{
     }
 
 }
+.footer-content{
 
+    text-align:center;
+
+}
+
+.footer-content h3{
+
+    color:#c8aa6e;
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+}
+
+.footer-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:25px;
+
+    margin-bottom:20px;
+
+}
+
+.footer-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    color:#c8aa6e;
+
+}
 
 }
