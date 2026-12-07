@@ -247,6 +247,67 @@ document.getElementById('backToTop')
 });
 
 </script>
+<script>
+
+let isArabic = false;
+
+function toggleLanguage(){
+
+    const heroTitle =
+    document.getElementById('heroTitle');
+
+    const heroText =
+    document.getElementById('heroText');
+
+    const galleryBtn =
+    document.getElementById('galleryBtn');
+
+    const langBtn =
+    document.getElementById('langBtn');
+
+    if(!isArabic){
+
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+
+        heroTitle.innerHTML =
+        "حيث تتحول روعة كل لحظة إلى عمل فني خالد";
+
+        heroText.innerHTML =
+        "التصوير الاحترافي والمطبوعات الفنية";
+
+        galleryBtn.innerHTML =
+        "استكشف المعرض";
+
+        langBtn.innerHTML =
+        "EN";
+
+        isArabic = true;
+
+    }else{
+
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+
+        heroTitle.innerHTML =
+        "Where the beauty of every moment becomes a timeless work of art.";
+
+        heroText.innerHTML =
+        "Professional Photography and Fine Art Prints";
+
+        galleryBtn.innerHTML =
+        "Explore Gallery";
+
+        langBtn.innerHTML =
+        "AR";
+
+        isArabic = false;
+
+    }
+
+}
+
+</script>
 </body>
 
 </html>
