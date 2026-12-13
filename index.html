@@ -7,12 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Viola RMSTUDIO</title>
+<link rel="stylesheet" href="css/style.css">
 
-    <link rel="stylesheet" href="css/style.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -25,19 +22,38 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         <ul>
 
-            <li><a href="#">Home</a></li>
-            <li><a href="pages/gallery.html">Gallery</a></li>
-            <li><a href="#">Collections</a></li>
-            <li><a href="#">Licensing</a></li>
-           <li><a href="pages/about.html">About</a></li>
-            <li><a href="pages/contact.html">Contact</a></li>
+            <li><a href="#" id="navHome">Home</a></li>
 
-            <li>
-                <a href="#" id="langBtn" onclick="toggleLanguage()">
-                    AR
-                </a>
-            </li>
+<li><a href="pages/gallery.html" id="navGallery">
+    Gallery
+</a></li>
 
+<li><a href="#" id="navCollections">
+    Collections
+</a></li>
+
+<li><a href="#" id="navLicensing">
+    Licensing
+</a></li>
+
+<li><a href="pages/about.html" id="navAbout">
+    About
+</a></li>
+
+<li><a href="pages/contact.html" id="navContact">
+    Contact
+</a></li>
+<li>
+
+    <a href="javascript:void(0)"
+       id="langBtn"
+       onclick="toggleLanguage()">
+
+       AR
+
+    </a>
+
+</li>
         </ul>
 
     </nav>
@@ -67,7 +83,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     </section>
     <section class="media">
 
-    <h2>MEDIA</h2>
+    <h2 id="mediaTitle">MEDIA</h2>
 
     <div class="media-grid">
 
@@ -106,8 +122,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </section>
     <section id="collections" class="collections">
 
-        <h2>
-    Collections        </h2>
+        <h2 id="collectionsTitle">
+Collections
+</h2>
 
         <div class="collection-grid">
 
@@ -198,26 +215,26 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             <a href="pages/contact.html">Contact</a>
 
         </div>
+<div class="footer-social">
 
-        <div class="footer-social">
+    <a href="https://instagram.com/violarmstudio" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
 
-            <a href="https://instagram.com/violarmstudio" target="_blank">
-                <i class="fab fa-instagram"></i>
-            </a>
+    <a href="https://tiktok.com/@violarmstudio" target="_blank">
+        <i class="fab fa-tiktok"></i>
+    </a>
 
-            <a href="https://tiktok.com/@violarmstudio" target="_blank">
-                <i class="fab fa-tiktok"></i>
-            </a>
+    <a href="https://wa.me/218XXXXXXXXX" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
-            <a href="https://wa.me/218XXXXXXXXX" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-            </a>
+    <a href="mailto:rzbeida@gmail.com">
+        <i class="fas fa-envelope"></i>
+    </a>
 
-            <a href="mailto:rzbeida@gmail.com">
-                <i class="fas fa-envelope"></i>
-            </a>
+</div>
 
-        </div>
 
         <p>
             © 2027 VIOLA RMSTUDIO • All Rights Reserved
@@ -253,34 +270,131 @@ let isArabic = false;
 
 function toggleLanguage(){
 
-    const heroTitle =
-    document.getElementById('heroTitle');
-
-    const heroText =
-    document.getElementById('heroText');
-
-    const galleryBtn =
-    document.getElementById('galleryBtn');
-
     const langBtn =
-    document.getElementById('langBtn');
+    document.getElementById("langBtn");
+
+    if(!langBtn){
+        return;
+    }
 
     if(!isArabic){
 
         document.documentElement.lang = "ar";
         document.documentElement.dir = "rtl";
 
-        heroTitle.innerHTML =
+        document.getElementById("navHome").innerHTML = "الرئيسية";
+        document.getElementById("navGallery").innerHTML = "المعرض";
+        document.getElementById("navCollections").innerHTML = "المجموعات";
+        document.getElementById("navLicensing").innerHTML = "الترخيص";
+        document.getElementById("navAbout").innerHTML = "من نحن";
+        document.getElementById("navContact").innerHTML = "اتصل بنا";
+
+        document.getElementById("heroTitle").innerHTML =
         "حيث تتحول روعة كل لحظة إلى عمل فني خالد";
 
-        heroText.innerHTML =
+        document.getElementById("heroText").innerHTML =
         "التصوير الاحترافي والمطبوعات الفنية";
 
-        galleryBtn.innerHTML =
+        document.getElementById("galleryBtn").innerHTML =
         "استكشف المعرض";
 
-        langBtn.innerHTML =
-        "EN";
+        document.getElementById("mediaTitle").innerHTML =
+        "الإنتاج الإعلامي";
+
+        document.getElementById("collectionsTitle").innerHTML =
+        "المجموعات";
+        /* MEDIA CARDS */
+
+document.querySelectorAll(".media-card h3")[0].innerHTML =
+"البرامج التلفزيونية";
+
+document.querySelectorAll(".media-card h3")[1].innerHTML =
+"الإنتاج السينمائي";
+
+document.querySelectorAll(".media-card h3")[2].innerHTML =
+"إنتاج المسلسلات";
+
+document.querySelectorAll(".media-card h3")[3].innerHTML =
+"الأفلام الوثائقية";
+
+document.querySelectorAll(".media-card h3")[4].innerHTML =
+"الإنتاج الإعلاني";
+
+document.querySelectorAll(".media-card h3")[5].innerHTML =
+"صناعة المحتوى";
+
+document.querySelectorAll(".media-card p")[0].innerHTML =
+"إنتاج احترافي للبرامج التلفزيونية وتطوير المحتوى.";
+
+document.querySelectorAll(".media-card p")[1].innerHTML =
+"إنتاج سينمائي وقصص بصرية احترافية.";
+
+document.querySelectorAll(".media-card p")[2].innerHTML =
+"تطوير وإنتاج الأعمال الدرامية والمسلسلات.";
+
+document.querySelectorAll(".media-card p")[3].innerHTML =
+"توثيق القصص والواقع بأسلوب احترافي.";
+
+document.querySelectorAll(".media-card p")[4].innerHTML =
+"إنتاج الحملات الإعلانية والتسويقية.";
+
+document.querySelectorAll(".media-card p")[5].innerHTML =
+"محتوى إبداعي للمنصات الرقمية الحديثة.";
+/* COLLECTIONS */
+
+document.querySelectorAll(".collection-card h3")[0].innerHTML =
+"البورتريه";
+
+document.querySelectorAll(".collection-card h3")[1].innerHTML =
+"الطبيعة";
+
+document.querySelectorAll(".collection-card h3")[2].innerHTML =
+"الطبيعة الصامتة";
+
+document.querySelectorAll(".collection-card h3")[3].innerHTML =
+"الأبيض والأسود";
+
+document.querySelectorAll(".collection-card h3")[4].innerHTML =
+"التجاري";
+
+document.querySelectorAll(".collection-card h3")[5].innerHTML =
+"الفن المفاهيمي";
+
+document.querySelectorAll(".collection-card p")[0].innerHTML =
+"التصوير الفني الاحترافي";
+
+document.querySelectorAll(".collection-card p")[1].innerHTML =
+"مجموعة المناظر الطبيعية";
+
+document.querySelectorAll(".collection-card p")[2].innerHTML =
+"قصص الطبيعة الصامتة";
+
+document.querySelectorAll(".collection-card p")[3].innerHTML =
+"مجموعة الأبيض والأسود";
+
+document.querySelectorAll(".collection-card p")[4].innerHTML =
+"المجموعة التجارية";
+
+document.querySelectorAll(".collection-card p")[5].innerHTML =
+"مجموعة الفن المفاهيمي";
+
+/* FOOTER */
+
+document.querySelector(".footer-links a:nth-child(1)").innerHTML =
+"الرئيسية";
+
+document.querySelector(".footer-links a:nth-child(2)").innerHTML =
+"المعرض";
+
+document.querySelector(".footer-links a:nth-child(3)").innerHTML =
+"من نحن";
+
+document.querySelector(".footer-links a:nth-child(4)").innerHTML =
+"اتصل بنا";
+
+document.querySelector(".footer-content p").innerHTML =
+"© 2027 فيولا آر إم ستوديو - جميع الحقوق محفوظة";
+        langBtn.innerHTML = "EN";
 
         isArabic = true;
 
@@ -289,24 +403,122 @@ function toggleLanguage(){
         document.documentElement.lang = "en";
         document.documentElement.dir = "ltr";
 
-        heroTitle.innerHTML =
+        document.getElementById("navHome").innerHTML = "Home";
+        document.getElementById("navGallery").innerHTML = "Gallery";
+        document.getElementById("navCollections").innerHTML = "Collections";
+        document.getElementById("navLicensing").innerHTML = "Licensing";
+        document.getElementById("navAbout").innerHTML = "About";
+        document.getElementById("navContact").innerHTML = "Contact";
+
+        document.getElementById("heroTitle").innerHTML =
         "Where the beauty of every moment becomes a timeless work of art.";
 
-        heroText.innerHTML =
+        document.getElementById("heroText").innerHTML =
         "Professional Photography and Fine Art Prints";
 
-        galleryBtn.innerHTML =
+        document.getElementById("galleryBtn").innerHTML =
         "Explore Gallery";
 
-        langBtn.innerHTML =
-        "AR";
+        document.getElementById("mediaTitle").innerHTML =
+        "MEDIA";
+
+        document.getElementById("collectionsTitle").innerHTML =
+        "Collections";
+document.querySelectorAll(".media-card h3")[0].innerHTML =
+"Television Programs";
+
+document.querySelectorAll(".media-card h3")[1].innerHTML =
+"Film Production";
+
+document.querySelectorAll(".media-card h3")[2].innerHTML =
+"Series Production";
+
+document.querySelectorAll(".media-card h3")[3].innerHTML =
+"Documentary Films";
+
+document.querySelectorAll(".media-card h3")[4].innerHTML =
+"Commercial Media";
+
+document.querySelectorAll(".media-card h3")[5].innerHTML =
+"Creative Content";
+
+document.querySelectorAll(".media-card p")[0].innerHTML =
+"Professional television production and program development.";
+
+document.querySelectorAll(".media-card p")[1].innerHTML =
+"Cinematic productions, storytelling and visual excellence.";
+
+document.querySelectorAll(".media-card p")[2].innerHTML =
+"Creative and dramatic series production from concept to screen.";
+
+document.querySelectorAll(".media-card p")[3].innerHTML =
+"Capturing real stories through compelling documentary content.";
+
+document.querySelectorAll(".media-card p")[4].innerHTML =
+"Commercial campaigns, advertising and brand storytelling.";
+
+document.querySelectorAll(".media-card p")[5].innerHTML =
+"Innovative digital content for modern audiences and platforms.";
+/* COLLECTIONS */
+
+document.querySelectorAll(".collection-card h3")[0].innerHTML =
+"Portrait";
+
+document.querySelectorAll(".collection-card h3")[1].innerHTML =
+"Nature";
+
+document.querySelectorAll(".collection-card h3")[2].innerHTML =
+"Still Life";
+
+document.querySelectorAll(".collection-card h3")[3].innerHTML =
+"Black & White";
+
+document.querySelectorAll(".collection-card h3")[4].innerHTML =
+"Commercial";
+
+document.querySelectorAll(".collection-card h3")[5].innerHTML =
+"Concept";
+
+document.querySelectorAll(".collection-card p")[0].innerHTML =
+"Fine Art Photography";
+
+document.querySelectorAll(".collection-card p")[1].innerHTML =
+"Landscape Collection";
+
+document.querySelectorAll(".collection-card p")[2].innerHTML =
+"Still Life Stories";
+
+document.querySelectorAll(".collection-card p")[3].innerHTML =
+"Black and White Collection";
+
+document.querySelectorAll(".collection-card p")[4].innerHTML =
+"Commercial Collection";
+
+document.querySelectorAll(".collection-card p")[5].innerHTML =
+"Conceptual Art Collection";
+
+/* FOOTER */
+
+document.querySelector(".footer-links a:nth-child(1)").innerHTML =
+"Home";
+
+document.querySelector(".footer-links a:nth-child(2)").innerHTML =
+"Gallery";
+
+document.querySelector(".footer-links a:nth-child(3)").innerHTML =
+"About";
+
+document.querySelector(".footer-links a:nth-child(4)").innerHTML =
+"Contact";
+
+document.querySelector(".footer-content p").innerHTML =
+"© 2027 VIOLA RMSTUDIO • All Rights Reserved";
+        langBtn.innerHTML = "AR";
 
         isArabic = false;
-
     }
 
 }
-
 </script>
 </body>
 

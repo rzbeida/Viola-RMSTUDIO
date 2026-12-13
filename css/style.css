@@ -506,5 +506,96 @@ html[dir="rtl"] nav ul{
 
     }
 
+/* RTL SUPPORT */
 
+html[dir="rtl"]{
+
+    direction:rtl;
+
+}
+
+html[dir="rtl"] nav{
+
+    flex-direction:row-reverse;
+
+}
+
+html[dir="rtl"] nav ul{
+
+    flex-direction:row-reverse;
+
+}
+
+html[dir="rtl"] .footer-links{
+
+    flex-direction:row-reverse;
+
+}
+
+html[dir="rtl"] .footer-social{
+
+    flex-direction:row-reverse;
+
+}
+html[dir="rtl"]{
+
+    direction: rtl;
+
+}
+
+html[dir="rtl"] nav{
+
+    flex-direction: row-reverse;
+
+}
+
+html[dir="rtl"] nav ul{
+
+    flex-direction: row-reverse;
+
+}
+
+html[dir="rtl"] .footer-links{
+
+    flex-direction: row-reverse;
+
+}
+html[dir="rtl"]{
+    direction: rtl;
+}
+
+html[dir="rtl"] nav{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] nav ul{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .footer-links{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .footer-social{
+    flex-direction: row-reverse;
+}
+html[dir="rtl"]{
+    direction: rtl;
+}
+
+html[dir="rtl"] nav{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] nav ul{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .footer-links{
+    flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .footer-social{
+    flex-direction: row-reverse;
+}
 }
