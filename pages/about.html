@@ -2,15 +2,12 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>About | Viola RMSTUDIO</title>
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/about.css">
-
 </head>
 
 <body>
@@ -23,12 +20,21 @@
 
         <ul>
 
-    <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html">Home</a></li>
 
-               <li><a href="gallery.html">Gallery</a></li>
-
+            <li><a href="gallery.html">Gallery</a></li>
 
             <li><a href="about.html">About</a></li>
+
+            <li>
+                <a href="javascript:void(0)"
+   id="langBtn"
+   onclick="toggleLanguage()">
+   AR
+   
+</a>
+
+            </li>
 
         </ul>
 
@@ -36,9 +42,9 @@
 
     <section class="about-hero">
 
-        <h1>About Viola RMSTUDIO</h1>
+        <h1 id="aboutTitle">About Viola RMSTUDIO</h1>
 
-        <p>
+        <p id="aboutHeroText">
             Creativity. Storytelling. Visual Excellence.
         </p>
 
@@ -46,15 +52,15 @@
 
     <section class="about-content">
 
-        <h2>Who We Are</h2>
+        <h2 id="whoWeAreTitle">Who We Are</h2>
 
-        <p>
+        <p id="aboutText1">
             Viola RMSTUDIO is a creative visual studio specializing in
             photography, television production, cinematic storytelling,
             series production and visual content creation.
         </p>
 
-        <p>
+        <p id="aboutText2">
             Our mission is to transform ideas into memorable visual
             experiences through artistic vision, technical excellence
             and innovative production techniques.
@@ -64,7 +70,7 @@
 
     <section class="services">
 
-        <h2>Our Services</h2>
+        <h2 id="servicesTitle">Our Services</h2>
 
         <div class="service-grid">
 
@@ -104,9 +110,9 @@
 
     <section class="vision">
 
-        <h2>Our Vision</h2>
+        <h2 id="visionTitle">Our Vision</h2>
 
-        <p>
+        <p id="visionText">
             To create meaningful visual stories that inspire audiences,
             preserve moments and elevate creative expression through
             photography and cinematic production.
@@ -116,67 +122,111 @@
 
     <footer>
 
-    <div class="footer-content">
+        <div class="footer-content">
 
-        <h3>VIOLA RMSTUDIO</h3>
+            <h3>VIOLA RMSTUDIO</h3>
 
-        <div class="footer-links">
+            <div class="footer-links">
 
-            <a href="../index.html">Home</a>
+                <a href="../index.html">Home</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
 
-            <a href="gallery.html">Gallery</a>
+            </div>
 
-            <a href="about.html">About</a>
-
-            <a href="contact.html">Contact</a>
+            <p>
+                © 2027 VIOLA RMSTUDIO • All Rights Reserved
+            </p>
 
         </div>
 
-        <p>
-            <div class="footer-social">
+    </footer>
 
-    <a href="https://instagram.com/violarmstudio" target="_blank">
-        <i class="fab fa-instagram"></i>
-    </a>
+    <button id="backToTop">
+        ↑
+    </button>
 
-    <a href="https://tiktok.com/@violarmstudio" target="_blank">
-        <i class="fab fa-tiktok"></i>
-    </a>
+    <script>
 
-    <a href="https://wa.me/218XXXXXXXXX" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+let isArabic = false;
 
-    <a href="mailto:rzbeida@gmail.com">
-        <i class="fas fa-envelope"></i>
-    </a>
+function toggleLanguage(){
 
-</div>
-            © 2027 VIOLA RMSTUDIO • All Rights Reserved
-        </p>
+    const langBtn = document.getElementById("langBtn");
 
-    </div>
+    if(!isArabic){
 
-</footer>
-<button id="backToTop">
-    ↑
-</button>
-<script>
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
 
-document.getElementById('backToTop')
-.addEventListener('click', () => {
+        document.getElementById("aboutTitle").innerHTML =
+        "من نحن";
 
-    window.scrollTo({
+        document.getElementById("aboutHeroText").innerHTML =
+        "الإبداع • السرد البصري • التميز في الإنتاج";
 
-        top:0,
+        document.getElementById("whoWeAreTitle").innerHTML =
+        "من نحن";
 
-        behavior:'smooth'
+        document.getElementById("aboutText1").innerHTML =
+        "فيولا آر إم ستوديو هو استوديو إبداعي متخصص في التصوير والإنتاج المرئي وصناعة المحتوى.";
 
-    });
+        document.getElementById("aboutText2").innerHTML =
+        "نحول الأفكار إلى تجارب بصرية مميزة من خلال الإبداع والخبرة التقنية.";
 
-});
+        document.getElementById("servicesTitle").innerHTML =
+        "خدماتنا";
+
+        document.getElementById("visionTitle").innerHTML =
+        "رؤيتنا";
+
+        document.getElementById("visionText").innerHTML =
+        "نسعى إلى إنتاج محتوى بصري ملهم ومؤثر يحافظ على اللحظات ويعزز الإبداع.";
+
+        langBtn.innerHTML = "EN";
+
+        isArabic = true;
+
+    }else{
+
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+
+        document.getElementById("aboutTitle").innerHTML =
+        "About Viola RMSTUDIO";
+
+        document.getElementById("aboutHeroText").innerHTML =
+        "Creativity. Storytelling. Visual Excellence.";
+
+        document.getElementById("whoWeAreTitle").innerHTML =
+        "Who We Are";
+
+        document.getElementById("aboutText1").innerHTML =
+        "Viola RMSTUDIO is a creative visual studio specializing in photography, television production, cinematic storytelling, series production and visual content creation.";
+
+        document.getElementById("aboutText2").innerHTML =
+        "Our mission is to transform ideas into memorable visual experiences through artistic vision, technical excellence and innovative production techniques.";
+
+        document.getElementById("servicesTitle").innerHTML =
+        "Our Services";
+
+        document.getElementById("visionTitle").innerHTML =
+        "Our Vision";
+
+        document.getElementById("visionText").innerHTML =
+        "To create meaningful visual stories that inspire audiences, preserve moments and elevate creative expression through photography and cinematic production.";
+
+        langBtn.innerHTML = "AR";
+
+        isArabic = false;
+
+    }
+
+}
 
 </script>
+
 </body>
 
 </html>
